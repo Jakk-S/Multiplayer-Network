@@ -11,18 +11,9 @@ public class CharacterCamera : MonoBehaviour
         _input = GetComponent<CharacterControl>();
         _camera = Camera.main;
     }
-    void Start()
-    {
-        
-    }
+    
 
-    void FixedUpdate()
-    {
-        MoveCamera();
-
-    }
-
-    void MoveCamera()
+    public void MoveCamera()
     { 
         Vector3 camPos = _camera.transform.position;
         Vector2 targetCamPos = transform.position;

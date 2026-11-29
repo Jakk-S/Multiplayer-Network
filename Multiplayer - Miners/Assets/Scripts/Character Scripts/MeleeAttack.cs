@@ -8,8 +8,9 @@ public class MeleeAttack : MonoBehaviour
     private PolygonCollider2D _collider;
     private SpriteRenderer _sprRenderer;
 
-    [SerializeField] private float attackSpeed = 0.4f;
-    private bool _attacking = false;
+    public float attackStaminaCost = 100f;
+    [SerializeField] private float attackStayTime = 0.4f;
+    public bool isAttacking { get; private set;} = false;
     
     
     
@@ -28,14 +29,14 @@ public class MeleeAttack : MonoBehaviour
         _collider.enabled = false;
     }
 
-    void FixedUpdate()
+    public void DoAttack()
     {
-        if (!_control.attackInput.Equals(Vector2.zero) && !_attacking)
+        if (!_control.attackInput.Equals(Vector2.zero) && !isAttacking)
         {
             StartCoroutine(AttackRoutine(_control.attackInput));
         }
         
-        if(!_attacking)
+        if(!isAttacking)
         {
             if (_sprRenderer.color.a != 0f)
             {
@@ -56,15 +57,21 @@ public class MeleeAttack : MonoBehaviour
     {
         transform.rotation = Quaternion.FromToRotation(Vector3.up, direction);
         
-        _attacking = true;
+        isAttacking = true;
         _collider.enabled = true;
         SetSpriteAlpha(1f);
         
-        yield return new WaitForSeconds(attackSpeed);
+        yield return new WaitForSeconds(attackStayTime);
         
         _collider.enabled = false;
         SetSpriteAlpha(0f);
-        _attacking = false;
+        isAttacking = false;
+    }
+
+    public bool CanAttack()
+    {
+        if (isAttacking || _control.attackInput == Vector2.zero) return false;
+        return true;
     }
 
     void OnDrawGizmos()

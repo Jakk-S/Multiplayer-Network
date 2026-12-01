@@ -39,5 +39,10 @@ public class CharacterStamina : MonoBehaviour
             }
         }
     }
-    
+
+    public void SetStamina(float amount)
+    {
+        currentStamina = amount;
+    }
+
 }

@@ -32,6 +32,7 @@ public class CharacterHealth : MonoBehaviour
                 _movement.Knockback(other.gameObject.transform);
                 currentHealth -= 1;
 
+                //when dead remember killer
                 if (IsDead())
                 {
                     killer = other.gameObject.transform.parent.GetComponent<MeleeAttack>().owner;
@@ -56,5 +57,15 @@ public class CharacterHealth : MonoBehaviour
         _isInvincible = true;
         yield return new WaitForSeconds(iCooldown);
         _isInvincible = false;
+    }
+
+    public void SetHealth(int amount)
+    {
+        currentHealth = amount;
+    }
+
+    public void ResetKiller()
+    {
+        killer = null;
     }
 }

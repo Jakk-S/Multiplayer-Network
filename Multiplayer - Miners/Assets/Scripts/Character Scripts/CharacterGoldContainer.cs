@@ -46,4 +46,10 @@ public class CharacterGoldContainer : MonoBehaviour
 
         }
     }
+
+    public void SetGold(int amount)
+    {
+        goldAmount = amount;
+    }
+    
 }

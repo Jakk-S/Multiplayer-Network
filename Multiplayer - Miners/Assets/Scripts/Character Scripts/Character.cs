@@ -10,6 +10,7 @@ public class Character : MonoBehaviour
     private CharacterHealth _health;
     private CharacterCamera _camera;
     private CharacterGoldContainer _gold;
+    private CharacterRespawn _respawn;
     
     void Awake()
     {
@@ -21,15 +22,17 @@ public class Character : MonoBehaviour
         _health = GetComponent<CharacterHealth>();
         _camera = GetComponent<CharacterCamera>();
         _gold = GetComponent<CharacterGoldContainer>();
+        _respawn = GetComponent<CharacterRespawn>();
     }
     
     void FixedUpdate()
     {
-        
+        //When Dead and killer is set up, release gold
         if (_health.IsDead() && _health.killer != null)
         {
             _gold.ReleaseGold(_health.killer);
-            gameObject.SetActive(false);
+            CharacterReset();
+            //gameObject.SetActive(false);
             return;
         }
 
@@ -42,9 +45,15 @@ public class Character : MonoBehaviour
             _attack.DoAttack();
         }
     }
-
-    public bool IsOut()
+    
+    public void CharacterReset()
     {
-        return true;
+        _health.SetHealth(_stats.maxHealth);
+        _health.ResetKiller();
+        _stamina.SetStamina(_stats.maxStamina);
+        _gold.SetGold(0);
+        _respawn.ResetPosition();
+        
     }
+    
 }

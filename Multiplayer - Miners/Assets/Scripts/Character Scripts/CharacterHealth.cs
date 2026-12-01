@@ -8,7 +8,9 @@ public class CharacterHealth : MonoBehaviour
     
     private CharacterStats _stats;
     private CharacterMovement _movement;
-    
+
+    public GameObject killer { get; private set; }
+
     void Awake()
     {
         _stats = GetComponent<CharacterStats>();
@@ -29,7 +31,11 @@ public class CharacterHealth : MonoBehaviour
                 StartCoroutine(InvincibilityRoutine());
                 _movement.Knockback(other.gameObject.transform);
                 currentHealth -= 1;
-                
+
+                if (IsDead())
+                {
+                    killer = other.gameObject.transform.parent.GetComponent<MeleeAttack>().owner;
+                }
             }
             
         }
@@ -41,6 +47,7 @@ public class CharacterHealth : MonoBehaviour
         {
             return true;
         }
+        
         return false;
     }
 

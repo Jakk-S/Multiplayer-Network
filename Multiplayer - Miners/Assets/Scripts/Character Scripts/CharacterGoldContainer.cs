@@ -5,14 +5,17 @@ using Random = UnityEngine.Random;
 public class CharacterGoldContainer : MonoBehaviour
 {
     [SerializeField] private GameObject goldPrefab;
-    public int gold;
+    public int goldAmount;
     public event Action<int> OnGoldChanged;
+    
+    private readonly float _dropRange = 0.4f;
+    
     
     void OnTriggerEnter2D(Collider2D other)
     {
         if (other.gameObject.CompareTag("Gold"))
         {
-            if (other.TryGetComponent(out GoldPickup pickup) && pickup.TryCollect(transform))
+            if (other.TryGetComponent(out GoldPickup pickup))
             {
                 Add(pickup.amount);
             }
@@ -21,24 +24,26 @@ public class CharacterGoldContainer : MonoBehaviour
 
     public void Add(int amount)
     {
-        gold += amount;
-        OnGoldChanged?.Invoke(gold);
+        goldAmount += amount;
+        OnGoldChanged?.Invoke(goldAmount);
     }
 
     public bool TrySpend(int amount)
     {
-        if (gold < amount) return false;
-        gold -= amount;
-        OnGoldChanged?.Invoke(gold);
+        if (goldAmount < amount) return false;
+        goldAmount -= amount;
+        OnGoldChanged?.Invoke(goldAmount);
         return true;
     }
 
-    public void ReleaseGold()
+    public void ReleaseGold(GameObject killer)
     {
-        for (int i = 0; i < gold; i++)
+        for (int i = 0; i < goldAmount; i++)
         {
-            Vector3 randomPos = new Vector3(Random.Range(-0.3f, 0.3f), Random.Range(-0.3f, 0.3f), 0);
-            Instantiate(goldPrefab, transform.position + randomPos, Quaternion.identity);
+            Vector3 randomPos = new Vector3(Random.Range(-_dropRange, _dropRange), Random.Range(-_dropRange, _dropRange), 0);
+            GameObject gold = Instantiate(goldPrefab, transform.position + randomPos, Quaternion.identity);
+            gold.GetComponent<GoldPickup>().TryCollect(killer);
+
         }
     }
 }

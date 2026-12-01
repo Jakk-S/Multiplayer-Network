@@ -26,8 +26,9 @@ public class Character : MonoBehaviour
     void FixedUpdate()
     {
         
-        if (_health.IsDead())
+        if (_health.IsDead() && _health.killer != null)
         {
+            _gold.ReleaseGold(_health.killer);
             gameObject.SetActive(false);
             return;
         }

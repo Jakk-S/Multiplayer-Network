@@ -1,23 +1,14 @@
 using UnityEngine;
+using System.Collections;
 
 public class GoldPickup : MonoBehaviour
 {
     [SerializeField] private float attractSpeed = 1f;
     public int amount { get; private set; } = 1;
 
-    private Transform _target = null;
+    private GameObject _target = null;
     private bool _collected = false;
     private SpriteRenderer _sprRenderer;
-
-    public bool TryCollect(Transform target)
-    {
-        if (_collected) return false;
-
-        _collected = true;
-        _target = target;
-        Destroy(gameObject, 0.2f);
-        return true;
-    }
     
     void Awake()
     {
@@ -26,18 +17,43 @@ public class GoldPickup : MonoBehaviour
     
     void FixedUpdate()
     {
-        if (_target != null)
+        if (_collected)
         {
-            transform.position = Vector3.MoveTowards(transform.position, _target.position, Time.fixedDeltaTime * attractSpeed);
+            transform.position = Vector3.MoveTowards(transform.position, _target.transform.position, Time.fixedDeltaTime * attractSpeed);
+            
+            if (gameObject.transform.position == _target.transform.position)
+            {
+                Destroy(gameObject, 0.1f);
+            }
         }
     }
 
     void Update()
     {
-        if (_target != null)
+        if (_collected)
         {
             FadeAlpha(Time.deltaTime * attractSpeed);
         }
+    }
+    
+    public void TryCollect(GameObject target)
+    {
+        if (_target != null) return;
+        _target = target;
+        StartCoroutine(StartCollect(0.2f));
+        
+    }
+
+
+    private IEnumerator StartCollect(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        BeginMove();
+    }
+
+    private void BeginMove()
+    {
+        _collected = true;
     }
     
     void FadeAlpha(float t)
@@ -46,4 +62,6 @@ public class GoldPickup : MonoBehaviour
         _col.a = Mathf.Lerp(_col.a, 0f, t);
         _sprRenderer.color = _col;
     }
+    
+    
 }

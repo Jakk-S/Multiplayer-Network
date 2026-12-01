@@ -2,15 +2,18 @@ using UnityEngine;
 using System.Collections;
 public class MeleeAttack : MonoBehaviour
 {
-    private CharacterControl _control;
-
+    public float attackStaminaCost = 100f;
+    public bool isAttacking { get; private set;} = false;
+    public GameObject owner { get; private set; } = null;
+    
     [SerializeField] private GameObject attackBox;
+    [SerializeField] private float attackStayTime = 0.4f;
+    
+    private CharacterControl _control;
     private PolygonCollider2D _collider;
     private SpriteRenderer _sprRenderer;
 
-    public float attackStaminaCost = 100f;
-    [SerializeField] private float attackStayTime = 0.4f;
-    public bool isAttacking { get; private set;} = false;
+   
     
     
     
@@ -27,6 +30,8 @@ public class MeleeAttack : MonoBehaviour
     {
         SetSpriteAlpha(0f);
         _collider.enabled = false;
+        
+        owner = gameObject.transform.parent.gameObject;
     }
 
     public void DoAttack()

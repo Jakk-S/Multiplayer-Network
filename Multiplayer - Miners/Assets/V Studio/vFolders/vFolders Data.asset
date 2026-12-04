@@ -15,9 +15,14 @@ MonoBehaviour:
   folderDatas_byGuid:
     keys:
     - 686b3f6f8e594dd4d97566c31c99ff9b
+    - 37b2d71b35334184fb2646fc83f5dfff
     values:
     - iconNameOrGuid: Settings Icon
       colorIndex: 2
       isIconRecursive: 1
+      isColorRecursive: 1
+    - iconNameOrGuid: 
+      colorIndex: 5
+      isIconRecursive: 0
       isColorRecursive: 1
   bookmarks: []

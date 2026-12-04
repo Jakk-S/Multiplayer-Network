@@ -19,8 +19,23 @@ public class CharacterControl : MonoBehaviour
         _inputs.Player.Attack.canceled += OnAttack;
     }
 
-    void OnEnable() => _inputs.Player.Enable();
-    void OnDisable() => _inputs.Player.Disable();
+    public void SetLocalInputEnabled(bool enabled)
+    {
+        if (enabled)
+            _inputs.Player.Enable();
+        else
+        {
+            _inputs.Player.Disable();
+            moveInput = Vector2.zero;
+            attackInput = Vector2.zero;
+        }
+    }
+
+    public void SetNetworkInput(Vector2 movement, Vector2 attack)
+    {
+        moveInput = movement;
+        attackInput = attack;
+    }
 
     private void OnMove(InputAction.CallbackContext ctx)
     {
@@ -33,4 +48,8 @@ public class CharacterControl : MonoBehaviour
         attackInput = ctx.ReadValue<Vector2>();
     }
 
+    private void OnDestroy()
+    {
+        _inputs?.Dispose();
+    }
 }

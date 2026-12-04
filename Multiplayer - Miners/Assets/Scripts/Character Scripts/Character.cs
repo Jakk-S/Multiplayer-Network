@@ -1,6 +1,7 @@
+using Unity.Netcode;
 using UnityEngine;
 
-public class Character : MonoBehaviour
+public class Character : NetworkBehaviour
 {
     private CharacterStats _stats;
     private CharacterControl _control;
@@ -25,8 +26,29 @@ public class Character : MonoBehaviour
         _respawn = GetComponent<CharacterRespawn>();
     }
     
+    public override void OnNetworkSpawn()
+    {
+        _control.SetLocalInputEnabled(IsOwner);
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        _control.SetLocalInputEnabled(false);
+    }
+
+    private void Update()
+    {
+        if (IsOwner)
+            _camera.MoveCamera();
+    }
+
     void FixedUpdate()
     {
+        if (IsOwner && !IsServer)
+            SubmitInputRpc(_control.moveInput, _control.attackInput);
+
+        if (!IsServer) return;
+
         //When Dead and killer is set up, release gold
         if (_health.IsDead() && _health.killer != null)
         {
@@ -36,7 +58,6 @@ public class Character : MonoBehaviour
             return;
         }
 
-        _camera.MoveCamera();
         _movement.MovePlayer(_stats.speed);
         _stamina.StaminaRegen();
 
@@ -44,6 +65,14 @@ public class Character : MonoBehaviour
         {
             _attack.DoAttack();
         }
+    }
+
+    [Rpc(SendTo.Server, Delivery = RpcDelivery.Unreliable)]
+    private void SubmitInputRpc(Vector2 movement, Vector2 attack)
+    {
+        _control.SetNetworkInput(
+            Vector2.ClampMagnitude(movement, 1f),
+            Vector2.ClampMagnitude(attack, 1f));
     }
     
     public void CharacterReset()

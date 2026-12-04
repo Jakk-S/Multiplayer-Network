@@ -40,6 +40,8 @@ public class MainMenuController : MonoBehaviour
             joinCodeDisplay.text = "Join Code: " + joinCode;
             statusText.text = "Hosting Game!";
 
+            Joined();
+
             leaveButton.interactable = true;
         }
         else
@@ -69,6 +71,9 @@ public class MainMenuController : MonoBehaviour
         if (success)
         {
             statusText.text = "Successfully Joined!";
+
+            Joined();
+
             leaveButton.interactable = true;
         }
         else
@@ -99,5 +104,12 @@ public class MainMenuController : MonoBehaviour
     {
         hostButton.interactable = enabled;
         joinButton.interactable = enabled;
+    }
+
+    private void Joined()
+    {
+        joinCodeInput.gameObject.SetActive(false);
+        hostButton.gameObject.SetActive(false);
+        joinButton.gameObject.SetActive(false);
     }
 }

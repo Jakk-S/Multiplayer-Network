@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class CharacterRespawn : MonoBehaviour
 {
-    [SerializeField] private GameObject spawnPoint;
     [SerializeField] private float spawnCooldown;
 
     private Transform _spawnPosition;
@@ -10,15 +9,22 @@ public class CharacterRespawn : MonoBehaviour
 
     public void ResetPosition()
     {
-        if (spawnPoint != null)
+        if (_spawnPosition == null)
         {
-            _spawnPosition = spawnPoint.transform;
+            GameObject spawnPoint = GameObject.FindGameObjectWithTag("SpawnPoint");
+
+            if (spawnPoint != null)
+            {
+                _spawnPosition = spawnPoint.transform;
+            }
+            else
+            {
+                Debug.LogWarning("No SpawnPoint found! Respawning at origin.");
+                transform.position = Vector3.zero;
+                return;
+            }
         }
-        else
-        {
-            _spawnPosition.transform.position = Vector3.zero;
-        }
-        
+
         transform.position = _spawnPosition.position;
     }
 }

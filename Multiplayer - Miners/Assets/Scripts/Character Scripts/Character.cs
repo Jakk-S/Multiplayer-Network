@@ -63,7 +63,11 @@ public class Character : NetworkBehaviour
 
         if (_attack.CanAttack() && _stamina.TryStamina(_attack.attackStaminaCost))
         {
-            _attack.DoAttack();
+            Vector2 attackDir = _control.attackInput;
+
+            _attack.DoAttack(attackDir);
+
+            PlayAttackVisualRpc(attackDir);
         }
     }
 
@@ -73,6 +77,12 @@ public class Character : NetworkBehaviour
         _control.SetNetworkInput(
             Vector2.ClampMagnitude(movement, 1f),
             Vector2.ClampMagnitude(attack, 1f));
+    }
+
+    [Rpc(SendTo.NotServer)]
+    private void PlayAttackVisualRpc(Vector2 attackDir)
+    {
+        _attack.PlayRemoteAttackVisual(attackDir);
     }
     
     public void CharacterReset()

@@ -1,40 +1,52 @@
 using UnityEngine;
+using Unity.Netcode;
 
-public class BlockBreakup : MonoBehaviour
+public class BlockBreakup : NetworkBehaviour
 {
     [SerializeField] private int hitPoints = 3;
-    [SerializeField] private GameObject goldPrefab; 
+    [SerializeField] private GameObject goldPrefab;
     [SerializeField] private int goldAmount = 5;
 
     private GameObject _breaker;
     private readonly float _dropRange = 0.4f;
-        
+
     void OnTriggerEnter2D(Collider2D other)
     {
+        if (!IsServer) return;
+
         if (other.gameObject.CompareTag("Hitbox"))
         {
-            hitPoints -= 1;
-            
-            CheckDestroyed(other.gameObject.transform.parent.GetComponent<MeleeAttack>().owner);
+            MeleeAttack attack = other.transform.parent.GetComponent<MeleeAttack>();
+
+            if (attack == null) return;
+
+            hitPoints--;
+
+            CheckDestroyed(attack.owner);
         }
     }
 
     private void CheckDestroyed(GameObject breaker)
     {
-        if (hitPoints <= 0)
-        {
-            _breaker = breaker;
-            for (int i = 0; i < goldAmount; i++)
-            {
-                Vector3 randomPos = new Vector3(Random.Range(-_dropRange, _dropRange), Random.Range(-_dropRange, _dropRange), 0);
-                GameObject gold = Instantiate(goldPrefab, transform.position + randomPos, Quaternion.identity);
-                gold.GetComponent<GoldPickup>().TryCollect(_breaker);
+        if (hitPoints > 0) return;
 
-            }
-            
-            Destroy(gameObject);
+        _breaker = breaker;
+
+        for (int i = 0; i < goldAmount; i++)
+        {
+            Vector3 randomPos = new Vector3(Random.Range(-_dropRange, _dropRange), Random.Range(-_dropRange, _dropRange), 0);
+            GameObject gold = Instantiate(goldPrefab, transform.position + randomPos, Quaternion.identity);
+
+            NetworkObject netObj = gold.GetComponent<NetworkObject>();
+
+            netObj.Spawn();
+
+            gold.GetComponent<GoldPickup>().TryCollect(_breaker);
+
         }
+
+        NetworkObject.Despawn();
     }
 
-   
+
 }

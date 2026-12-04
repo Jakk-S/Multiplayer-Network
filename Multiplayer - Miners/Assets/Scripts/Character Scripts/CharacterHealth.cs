@@ -1,15 +1,21 @@
 using UnityEngine;
+using Unity.Netcode;
 using System.Collections;
-public class CharacterHealth : MonoBehaviour
+
+public class CharacterHealth : NetworkBehaviour
 {
-    [SerializeField] private int currentHealth;
     [SerializeField] private float iCooldown = 0.4f;
     private bool _isInvincible = false;
     
     private CharacterStats _stats;
     private CharacterMovement _movement;
 
+    private NetworkVariable<int> currentHealth = 
+        new NetworkVariable<int>(0, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
+
     public GameObject killer { get; private set; }
+
+    public int CurrentHealth => currentHealth.Value;
 
     void Awake()
     {
@@ -17,39 +23,44 @@ public class CharacterHealth : MonoBehaviour
         _movement = GetComponent<CharacterMovement>();
     }
 
-    void Start()
+    //void Start()
+    //{
+    //    currentHealth = _stats.maxHealth;
+    //}
+
+    public override void OnNetworkSpawn()
     {
-        currentHealth = _stats.maxHealth;
+        if (IsServer) 
+            currentHealth.Value = _stats.maxHealth;
     }
 
     void OnTriggerEnter2D(Collider2D other)
     {
+        if (!IsServer) return;
+        
         if (other.gameObject.CompareTag("Hitbox"))
         {
             if (!_isInvincible)
             {
                 StartCoroutine(InvincibilityRoutine());
                 _movement.Knockback(other.gameObject.transform);
-                currentHealth -= 1;
+                currentHealth.Value -= 1;
 
                 //when dead remember killer
                 if (IsDead())
                 {
-                    killer = other.gameObject.transform.parent.GetComponent<MeleeAttack>().owner;
+                    MeleeAttack attack = other.gameObject.transform.parent.GetComponent<MeleeAttack>();
+                    if (attack != null)
+                        killer = attack.owner;
                 }
             }
-            
+            Debug.Log(currentHealth.Value);
         }
     }
 
     public bool IsDead()
     {
-        if (currentHealth <= 0)
-        {
-            return true;
-        }
-        
-        return false;
+        return currentHealth.Value <= 0;
     }
 
     private IEnumerator InvincibilityRoutine()
@@ -61,11 +72,15 @@ public class CharacterHealth : MonoBehaviour
 
     public void SetHealth(int amount)
     {
-        currentHealth = amount;
+        if (!IsServer) return;
+
+        currentHealth.Value = amount;
     }
 
     public void ResetKiller()
     {
+        if (!IsServer) return;
+        
         killer = null;
     }
 }

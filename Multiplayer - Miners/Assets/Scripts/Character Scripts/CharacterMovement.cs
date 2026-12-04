@@ -8,18 +8,21 @@ public class CharacterMovement : MonoBehaviour
     private Rigidbody2D _rb;
 
     private Vector2 _knockbackVelocity;
-    void Start()
+
+    private void Awake()
     {
         _input = GetComponent<CharacterControl>();
         _rb = GetComponent<Rigidbody2D>();
     }
 
-    
+
 
     public void MovePlayer(float moveSpeed)
     {
-        Vector2 move = _input.moveInput * (moveSpeed * Time.deltaTime);
-        _rb.linearVelocity = move +  _knockbackVelocity;
+        Vector2 move = Vector2.ClampMagnitude(_input.moveInput, 1f);
+        move *= moveSpeed;
+
+        _rb.linearVelocity = move + _knockbackVelocity;
         
         _knockbackVelocity = Vector2.MoveTowards(_knockbackVelocity, Vector2.zero, knockbackDecay * Time.fixedDeltaTime);
     }

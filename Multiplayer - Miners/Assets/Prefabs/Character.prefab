@@ -46,8 +46,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeAttack
   attackStaminaCost: 100
-  attackBox: {fileID: 5022661702075769919}
+  attackBox: {fileID: 1995054478768664172}
+  attackSprite: {fileID: 3915006250639843608}
   attackStayTime: 0.4
+  owner: {fileID: 4849421557558128087}
 --- !u!1 &4849421557558128087
 GameObject:
   m_ObjectHideFlags: 0
@@ -195,7 +197,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CharacterStats
   maxHealth: 3
   maxStamina: 100
-  speed: 150
+  speed: 5
   respawnTime: 10
 --- !u!114 &6615065088802511473
 MonoBehaviour:
@@ -248,7 +250,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a048a94edd450e517876e7813c6d1f9e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterStamina
-  currentStamina: 100
+  ShowTopMostFoldoutHeaderGroup: 1
   regenSpeed: 100
 --- !u!114 &4951357101223473742
 MonoBehaviour:
@@ -262,7 +264,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 69507efa04222eba78261c065b52b434, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterHealth
-  currentHealth: 3
+  ShowTopMostFoldoutHeaderGroup: 1
   iCooldown: 0.4
 --- !u!114 &6048299539475205861
 MonoBehaviour:

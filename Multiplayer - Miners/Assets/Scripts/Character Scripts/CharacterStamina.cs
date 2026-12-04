@@ -1,48 +1,64 @@
 using UnityEngine;
+using Unity.Netcode;
 using System;
-public class CharacterStamina : MonoBehaviour
+
+public class CharacterStamina : NetworkBehaviour
 {
     
-    [SerializeField] private float currentStamina;
+    // [SerializeField] private float currentStamina;
     [SerializeField] private float regenSpeed = 2f;
     
     private CharacterStats _stats;
+
+    private NetworkVariable<float> currentStamina =
+        new NetworkVariable<float>(0, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
+
+    public float CurrentStamina => currentStamina.Value;
 
     void Awake()
     {
         _stats = GetComponent<CharacterStats>();
     }
-    void Start()
+
+    //void Start()
+    //{
+    //    currentStamina = _stats.maxStamina;
+    //}
+
+    public override void OnNetworkSpawn()
     {
-        currentStamina = _stats.maxStamina;
+        if (IsServer)
+            currentStamina.Value = _stats.maxStamina;
     }
-    
 
     public bool TryStamina(float amount)
     {
-        if (currentStamina < amount) return false;
-        currentStamina -= amount;
+        if (!IsServer) return false;
+
+        if (currentStamina.Value < amount) return false;
+        
+        currentStamina.Value -= amount;
+        
         return true;
     }
 
     public void StaminaRegen()
     {
-        if (currentStamina < _stats.maxStamina)
+        if (!IsServer) return;
+
+        if (currentStamina.Value < _stats.maxStamina)
         {
-            currentStamina += regenSpeed * Time.deltaTime;
-        }
-        else
-        {
-            if (currentStamina > _stats.maxStamina)
-            {
-                currentStamina = _stats.maxStamina;
-            }
+            currentStamina.Value += regenSpeed * Time.fixedDeltaTime;
+
+            currentStamina.Value = MathF.Min(currentStamina.Value, _stats.maxStamina);
         }
     }
 
     public void SetStamina(float amount)
     {
-        currentStamina = amount;
+        if (!IsServer) return;
+        
+        currentStamina.Value = amount;
     }
 
 }

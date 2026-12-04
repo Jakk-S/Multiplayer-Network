@@ -24,6 +24,7 @@ public class BlockBreakup : MonoBehaviour
         if (hitPoints <= 0)
         {
             _breaker = breaker;
+            goldAmount = Random.Range(1,  goldAmount);
             for (int i = 0; i < goldAmount; i++)
             {
                 Vector3 randomPos = new Vector3(Random.Range(-_dropRange, _dropRange), Random.Range(-_dropRange, _dropRange), 0);

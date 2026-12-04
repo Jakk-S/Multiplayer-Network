@@ -60,6 +60,7 @@ GameObject:
   - component: {fileID: 5248193487341447667}
   - component: {fileID: 5483004666300005454}
   - component: {fileID: 9117704547100309289}
+  - component: {fileID: 6542027887255399777}
   - component: {fileID: 2943935267746938974}
   - component: {fileID: 8737115882675028324}
   - component: {fileID: 6615065088802511473}
@@ -225,6 +226,18 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!114 &6542027887255399777
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4849421557558128087}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6bef217ebb8418ea9c3064cd9e40a9a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Character_Scripts.CharacterRoundParticipant
 --- !u!114 &2943935267746938974
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -237,6 +250,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e38470d4680843321911a49de91d1023, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Character
+  participates: 1
 --- !u!114 &8737115882675028324
 MonoBehaviour:
   m_ObjectHideFlags: 0

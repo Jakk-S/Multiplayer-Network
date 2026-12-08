@@ -4,7 +4,7 @@ namespace Character_Scripts
 {
     public class CharacterRoundParticipant : MonoBehaviour, IRoundParticipant
     {
-        private Character _character;
+        public Character _character;
         private CharacterGoldContainer _gold;
         
         public string id => name;

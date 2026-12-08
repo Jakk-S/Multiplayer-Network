@@ -71,6 +71,7 @@ public class RoundManager : MonoBehaviour
         if (phase == RoundPhase.InRound)
         {
             EndRound();
+            
         }
     }
 
@@ -123,7 +124,7 @@ public class RoundManager : MonoBehaviour
             Destroy(player.gameObject);
             return;
         }
-
+        player._character.CharacterReset();
         EnterPhase(RoundPhase.Intermission, settings.intermissionDuration);
     }
 

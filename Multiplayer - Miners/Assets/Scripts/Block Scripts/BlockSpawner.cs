@@ -29,7 +29,7 @@ public class BlockSpawner : MonoBehaviour
 
    void Update()
    {
-      Debug.Log(roundManager.timeLeft);
+     
    }
 
    public void CreateBlocks()

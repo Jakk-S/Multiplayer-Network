@@ -12,6 +12,8 @@ public class Character : NetworkBehaviour
     private CharacterCamera _camera;
     private CharacterGoldContainer _gold;
     private CharacterRespawn _respawn;
+
+    public bool participates = true;
     
     void Awake()
     {

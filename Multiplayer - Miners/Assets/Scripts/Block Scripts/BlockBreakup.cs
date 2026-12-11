@@ -32,11 +32,12 @@ public class BlockBreakup : NetworkBehaviour
 
         _breaker = breaker;
 
+        goldAmount = Random.Range(1,  goldAmount);
+        
         for (int i = 0; i < goldAmount; i++)
         {
             Vector3 randomPos = new Vector3(Random.Range(-_dropRange, _dropRange), Random.Range(-_dropRange, _dropRange), 0);
             GameObject gold = Instantiate(goldPrefab, transform.position + randomPos, Quaternion.identity);
-            goldAmount = Random.Range(1,  goldAmount);
 
             NetworkObject netObj = gold.GetComponent<NetworkObject>();
 

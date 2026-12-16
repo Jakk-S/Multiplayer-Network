@@ -1,3 +1,5 @@
+using TMPro;
+using Unity.Collections;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -14,6 +16,13 @@ public class Character : NetworkBehaviour
     private CharacterRespawn _respawn;
 
     public bool participates = true;
+
+    [SerializeField] private TMP_Text usernameTxt;
+
+    private NetworkVariable<FixedString64Bytes> playerUsername = 
+        new NetworkVariable<FixedString64Bytes>("Player", 
+            NetworkVariableReadPermission.Everyone, 
+            NetworkVariableWritePermission.Server);
     
     void Awake()
     {
@@ -31,11 +40,27 @@ public class Character : NetworkBehaviour
     public override void OnNetworkSpawn()
     {
         _control.SetLocalInputEnabled(IsOwner);
+
+        playerUsername.OnValueChanged += UpdateUsername;
+
+        if (IsOwner)
+        {
+            string username = PlayerPrefs.GetString("PlayerUsername", "Player");
+
+            if (IsServer)
+                playerUsername.Value = username;
+            else
+                SetUsernameRpc(username);
+        }
+
+        UpdateUsername(default, playerUsername.Value);
     }
 
     public override void OnNetworkDespawn()
     {
         _control.SetLocalInputEnabled(false);
+
+        playerUsername.OnValueChanged -= UpdateUsername;
     }
 
     private void Update()
@@ -96,5 +121,16 @@ public class Character : NetworkBehaviour
         _respawn.ResetPosition();
         
     }
-    
+
+    [Rpc(SendTo.Server)]
+    private void SetUsernameRpc(string username)
+    {
+        playerUsername.Value = username;
+    }
+
+    private void UpdateUsername(FixedString64Bytes previous, FixedString64Bytes current)
+    {
+        if (usernameTxt != null) 
+            usernameTxt.text = current.ToString();
+    }
 }

@@ -16,4 +16,6 @@ MonoBehaviour:
     keys: []
     values: []
   bookmarks: []
-  bookmarkedScenePaths: []
+  bookmarkedScenePaths:
+  - Assets/Scenes/JakkScene.unity
+  - Assets/Scenes/EugeneScene.unity

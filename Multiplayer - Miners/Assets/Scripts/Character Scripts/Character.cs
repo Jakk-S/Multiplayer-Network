@@ -14,6 +14,7 @@ public class Character : NetworkBehaviour
     private CharacterCamera _camera;
     private CharacterGoldContainer _gold;
     private CharacterRespawn _respawn;
+    private Animator _anim;
 
     private NetworkVariable<bool> _participates = 
         new NetworkVariable<bool>(true,
@@ -40,6 +41,7 @@ public class Character : NetworkBehaviour
         _camera = GetComponent<CharacterCamera>();
         _gold = GetComponent<CharacterGoldContainer>();
         _respawn = GetComponent<CharacterRespawn>();
+        _anim = GetComponent<Animator>();
     }
     
     public override void OnNetworkSpawn()
@@ -102,6 +104,7 @@ public class Character : NetworkBehaviour
 
             PlayAttackVisualRpc(attackDir);
         }
+        
     }
 
     [Rpc(SendTo.Server, Delivery = RpcDelivery.Unreliable)]

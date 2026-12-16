@@ -12,6 +12,7 @@ public class MeleeAttack : MonoBehaviour
     private CharacterControl _control;
     private PolygonCollider2D _collider;
     private SpriteRenderer _sprRenderer;
+    private Animator _attackAnimator;
 
    
     
@@ -24,6 +25,7 @@ public class MeleeAttack : MonoBehaviour
         if (attackBox == null) return;
         _collider = attackBox.GetComponent<PolygonCollider2D>();
         _sprRenderer = attackBox.GetComponent<SpriteRenderer>();
+        _attackAnimator = attackBox.GetComponent<Animator>();
     }
 
     void Start()
@@ -65,7 +67,7 @@ public class MeleeAttack : MonoBehaviour
         isAttacking = true;
         _collider.enabled = true;
         SetSpriteAlpha(1f);
-        
+        _attackAnimator.Play("Attack_Box_Anim", 0, 0f);
         yield return new WaitForSeconds(attackStayTime);
         
         _collider.enabled = false;

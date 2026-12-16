@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: e800f3910f13c3c56b08141559484c12
+guid: 09873fd8739d030118297e1d01a397b4
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,7 +9,7 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - Acidic
+  - Cairopixel
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0

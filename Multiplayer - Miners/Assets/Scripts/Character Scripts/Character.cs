@@ -11,6 +11,7 @@ public class Character : MonoBehaviour
     private CharacterCamera _camera;
     private CharacterGoldContainer _gold;
     private CharacterRespawn _respawn;
+    private Animator _anim;
 
     public bool participates = true;
     
@@ -25,6 +26,7 @@ public class Character : MonoBehaviour
         _camera = GetComponent<CharacterCamera>();
         _gold = GetComponent<CharacterGoldContainer>();
         _respawn = GetComponent<CharacterRespawn>();
+        _anim = GetComponent<Animator>();
     }
     
     void FixedUpdate()
@@ -45,6 +47,20 @@ public class Character : MonoBehaviour
         if (_attack.CanAttack() && _stamina.TryStamina(_attack.attackStaminaCost))
         {
             _attack.DoAttack();
+            _anim.SetTrigger("Attack");
+        }
+        
+    }
+
+    void Update()
+    {
+        if (_control.moveInput != Vector2.zero)
+        {
+            _anim.SetBool("IsRunning", true);
+        }
+        else
+        {
+            _anim.SetBool("IsRunning", false);
         }
     }
     

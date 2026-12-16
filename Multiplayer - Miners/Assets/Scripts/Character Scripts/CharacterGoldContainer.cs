@@ -1,15 +1,21 @@
 using UnityEngine;
 using System;
 using System.Collections;
+using TMPro;
 using Random = UnityEngine.Random;
 public class CharacterGoldContainer : MonoBehaviour
 {
     [SerializeField] private GameObject goldPrefab;
+    [SerializeField] private TextMeshProUGUI goldCountText;
     public int goldAmount;
     public event Action<int> OnGoldChanged;
     
     private readonly float _dropRange = 0.4f;
-    
+
+    void Start()
+    {
+        UpdateGold();
+    }
     
     void OnTriggerEnter2D(Collider2D other)
     {
@@ -26,6 +32,7 @@ public class CharacterGoldContainer : MonoBehaviour
     {
         goldAmount += amount;
         OnGoldChanged?.Invoke(goldAmount);
+        UpdateGold();
     }
 
     public bool TrySpend(int amount)
@@ -50,6 +57,12 @@ public class CharacterGoldContainer : MonoBehaviour
     public void SetGold(int amount)
     {
         goldAmount = amount;
+        UpdateGold();
+    }
+
+    private void UpdateGold()
+    {
+        goldCountText.text = "Gold: " + goldAmount;
     }
     
 }

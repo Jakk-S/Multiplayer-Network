@@ -176,7 +176,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: New Text
+  m_text: 'Gold: #'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a0c3bc9186fd1d51aad54a5d61b87770, type: 2}
   m_sharedMaterial: {fileID: -7658703155400856175, guid: a0c3bc9186fd1d51aad54a5d61b87770, type: 2}
@@ -185,8 +185,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -669,7 +669,7 @@ RectTransform:
   m_GameObject: {fileID: 650451464}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.28711796, y: 0.28711796, z: 0.28711796}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 444684553}
@@ -682,7 +682,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -860, y: -320}
+  m_AnchoredPosition: {x: -360, y: -165}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &674636640 stripped
@@ -5584,7 +5584,7 @@ RectTransform:
   m_GameObject: {fileID: 999860961}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.28711796, y: 0.28711796, z: 0.28711796}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1813437562}
@@ -5593,7 +5593,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -860, y: -450}
+  m_AnchoredPosition: {x: -360, y: -199.8}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &999860963
@@ -5672,7 +5672,7 @@ RectTransform:
   m_GameObject: {fileID: 1068942280}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.28711796, y: 0.28711796, z: 0.28711796}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2034972790}
@@ -5680,7 +5680,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -860, y: 450}
+  m_AnchoredPosition: {x: -360, y: 198.3}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1150782050
@@ -5740,7 +5740,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: New Text
+  m_text: 'Quota: #'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a0c3bc9186fd1d51aad54a5d61b87770, type: 2}
   m_sharedMaterial: {fileID: -7658703155400856175, guid: a0c3bc9186fd1d51aad54a5d61b87770, type: 2}
@@ -5749,8 +5749,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -5845,7 +5845,7 @@ RectTransform:
   m_GameObject: {fileID: 1250745762}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.28711796, y: 0.28711796, z: 0.28711796}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1150782051}
@@ -5853,7 +5853,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -860, y: 316}
+  m_AnchoredPosition: {x: -360, y: 159}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1324060023
@@ -6130,6 +6130,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoundManager
   settings: {fileID: 11400000, guid: 858263e6fe62c096c8cd94f3f5f50881, type: 2}
+  goldReqText: {fileID: 1150782052}
+  timerText: {fileID: 2034972791}
   player: {fileID: 956004809}
 --- !u!1 &1778751451
 GameObject:
@@ -6156,7 +6158,7 @@ RectTransform:
   m_GameObject: {fileID: 1778751451}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.28711796, y: 0.28711796, z: 0.28711796}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 347404303}
@@ -6164,7 +6166,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -860, y: -190}
+  m_AnchoredPosition: {x: -360, y: -124.7}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1813437561
@@ -6374,7 +6376,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 800, y: 600}
@@ -6657,7 +6659,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 4:00
+  m_text: 01:00
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a0c3bc9186fd1d51aad54a5d61b87770, type: 2}
   m_sharedMaterial: {fileID: -7658703155400856175, guid: a0c3bc9186fd1d51aad54a5d61b87770, type: 2}
@@ -6666,8 +6668,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -6905,6 +6907,10 @@ PrefabInstance:
       propertyPath: m_Points.m_Paths.Array.data[0].Array.data[2].y
       value: 0.10248935
       objectReference: {fileID: 0}
+    - target: {fileID: 3708382893145259519, guid: c18027aaf6eb9590cac7c2bb8f1c7b63, type: 3}
+      propertyPath: barImage
+      value: 
+      objectReference: {fileID: 1333706961}
     - target: {fileID: 4312205966211225421, guid: c18027aaf6eb9590cac7c2bb8f1c7b63, type: 3}
       propertyPath: spawnPoint
       value: 
@@ -6913,6 +6919,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Character
       objectReference: {fileID: 0}
+    - target: {fileID: 4951357101223473742, guid: c18027aaf6eb9590cac7c2bb8f1c7b63, type: 3}
+      propertyPath: hearts.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4951357101223473742, guid: c18027aaf6eb9590cac7c2bb8f1c7b63, type: 3}
+      propertyPath: 'hearts.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2048558295}
+    - target: {fileID: 4951357101223473742, guid: c18027aaf6eb9590cac7c2bb8f1c7b63, type: 3}
+      propertyPath: 'hearts.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2007647455}
+    - target: {fileID: 4951357101223473742, guid: c18027aaf6eb9590cac7c2bb8f1c7b63, type: 3}
+      propertyPath: 'hearts.Array.data[2]'
+      value: 
+      objectReference: {fileID: 592612395}
     - target: {fileID: 5483004666300005454, guid: c18027aaf6eb9590cac7c2bb8f1c7b63, type: 3}
       propertyPath: m_Size.x
       value: 0.97851455
@@ -6920,6 +6942,14 @@ PrefabInstance:
     - target: {fileID: 5483004666300005454, guid: c18027aaf6eb9590cac7c2bb8f1c7b63, type: 3}
       propertyPath: m_Offset.x
       value: -0.0004094392
+      objectReference: {fileID: 0}
+    - target: {fileID: 6048299539475205861, guid: c18027aaf6eb9590cac7c2bb8f1c7b63, type: 3}
+      propertyPath: goldCountText
+      value: 
+      objectReference: {fileID: 347404304}
+    - target: {fileID: 7309501566156269514, guid: c18027aaf6eb9590cac7c2bb8f1c7b63, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7309501566156269514, guid: c18027aaf6eb9590cac7c2bb8f1c7b63, type: 3}
       propertyPath: m_LocalPosition.x

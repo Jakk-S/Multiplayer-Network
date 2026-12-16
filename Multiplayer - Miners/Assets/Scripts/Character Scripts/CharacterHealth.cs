@@ -1,9 +1,13 @@
 using UnityEngine;
 using System.Collections;
+using System.Collections.Generic;
+using UnityEngine.UI;
 public class CharacterHealth : MonoBehaviour
 {
     [SerializeField] private int currentHealth;
     [SerializeField] private float iCooldown = 0.4f;
+
+    [SerializeField] private List<Image> hearts;
     private bool _isInvincible = false;
     
     private CharacterStats _stats;
@@ -21,6 +25,7 @@ public class CharacterHealth : MonoBehaviour
     {
         currentHealth = _stats.maxHealth;
     }
+    
 
     void OnTriggerEnter2D(Collider2D other)
     {
@@ -31,7 +36,8 @@ public class CharacterHealth : MonoBehaviour
                 StartCoroutine(InvincibilityRoutine());
                 _movement.Knockback(other.gameObject.transform);
                 currentHealth -= 1;
-
+                UpdateHealth();
+                
                 //when dead remember killer
                 if (IsDead())
                 {
@@ -59,13 +65,33 @@ public class CharacterHealth : MonoBehaviour
         _isInvincible = false;
     }
 
-    public void SetHealth(int amount)
+    public void ResetHealth(int amount)
     {
         currentHealth = amount;
+        UpdateHealth();
     }
 
     public void ResetKiller()
     {
         killer = null;
+    }
+
+    private void UpdateHealth()
+    {
+        for(int i = 0; i < _stats.maxHealth; i++)
+        {
+            if (i >= currentHealth)
+            {
+                Color changeAlpha = hearts[i].color;
+                changeAlpha.a = 0f;
+                hearts[i].color = changeAlpha;
+            }
+            else
+            {
+                Color changeAlpha = hearts[i].color;
+                changeAlpha.a = 1f;
+                hearts[i].color = changeAlpha;
+            }
+        }
     }
 }

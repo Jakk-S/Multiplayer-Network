@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07295cdc3c3d5850084e281d7f240028, type: 3}
   m_Name: Round Settings
   m_EditorClassIdentifier: Assembly-CSharp::RoundSettings
-  firstRoundDelay: 10
+  firstRoundDelay: 1
   roundDuration: 100
-  intermissionDuration: 15
+  intermissionDuration: 1
   autoStartNextRound: 1
   baseGold: 50
   goldPerRound: 10

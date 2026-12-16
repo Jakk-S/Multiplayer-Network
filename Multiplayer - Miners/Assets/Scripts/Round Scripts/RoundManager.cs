@@ -4,6 +4,7 @@ using System.Linq;
 using System;
 using System.Collections;
 using Character_Scripts;
+using TMPro;
 
 public enum RoundPhase {Idle, Countdown, InRound, Intermission, Finished}
 
@@ -11,7 +12,8 @@ public class RoundManager : MonoBehaviour
 {
     
     [SerializeField] private RoundSettings settings;
-
+    [SerializeField] private TextMeshProUGUI goldReqText;
+    [SerializeField] private TextMeshProUGUI timerText;
     private readonly List<IRoundParticipant> _participants = new();
     private int _initialParticipantCount;
 
@@ -82,7 +84,8 @@ public class RoundManager : MonoBehaviour
         if (phase == RoundPhase.Intermission && !settings.autoStartNextRound) return;
 
         timeLeft -= Time.deltaTime;
-
+        
+        timerText.text = FormatTime(timeLeft);
         if (timeLeft > 0f) return;
 
         if (phase == RoundPhase.InRound)
@@ -99,6 +102,7 @@ public class RoundManager : MonoBehaviour
     {
         roundNumber++;
         goldRequirement = settings.GetGoldRequirement(roundNumber);
+        goldReqText.text = "Quota: " + goldRequirement;
         EnterPhase(RoundPhase.InRound, settings.roundDuration);
         RoundStarted?.Invoke(roundNumber, goldRequirement, settings.roundDuration);
     }
@@ -135,6 +139,13 @@ public class RoundManager : MonoBehaviour
         phaseDuration = duration;
         timeLeft = duration;
         PhaseChanged?.Invoke(rp);
+    }
+    
+    private string FormatTime(float time)
+    {
+        int minutes = Mathf.FloorToInt(time / 60);
+        int seconds = Mathf.FloorToInt(time % 60);
+        return string.Format("{0:00}:{1:00}", minutes, seconds);
     }
     
 }

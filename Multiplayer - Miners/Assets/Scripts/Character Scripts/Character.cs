@@ -62,11 +62,24 @@ public class Character : MonoBehaviour
         {
             _anim.SetBool("IsRunning", false);
         }
+
+        if (_control.attackInput.x > 0f && transform.localScale != new Vector3(-1f, 1f, 1f))
+        {
+            Vector3 modifyScale = transform.localScale;
+            modifyScale.x *= -1;
+            transform.localScale = modifyScale;
+        }
+        else if(_control.attackInput.x < 0f && transform.localScale != new Vector3(1f, 1f, 1f))
+        {
+            Vector3 modifyScale = transform.localScale;
+            modifyScale.x *= -1;
+            transform.localScale = modifyScale;
+        }
     }
     
     public void CharacterReset()
     {
-        _health.SetHealth(_stats.maxHealth);
+        _health.ResetHealth(_stats.maxHealth);
         _health.ResetKiller();
         _stamina.SetStamina(_stats.maxStamina);
         _gold.SetGold(0);

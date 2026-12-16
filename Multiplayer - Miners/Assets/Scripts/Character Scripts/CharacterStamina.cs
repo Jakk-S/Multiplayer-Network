@@ -1,13 +1,15 @@
 using UnityEngine;
 using System;
+using UnityEngine.UI;
 public class CharacterStamina : MonoBehaviour
 {
     
     [SerializeField] private float currentStamina;
     [SerializeField] private float regenSpeed = 2f;
-    
+    [SerializeField] private Image barImage;
     private CharacterStats _stats;
 
+    
     void Awake()
     {
         _stats = GetComponent<CharacterStats>();
@@ -15,6 +17,11 @@ public class CharacterStamina : MonoBehaviour
     void Start()
     {
         currentStamina = _stats.maxStamina;
+    }
+
+    void Update()
+    {
+       barImage.fillAmount = currentStamina/_stats.maxStamina; 
     }
     
 

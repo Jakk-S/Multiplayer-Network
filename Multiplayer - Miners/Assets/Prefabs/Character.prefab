@@ -189,17 +189,17 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.1546815}
+  m_Offset: {x: 0, y: 0.002771154}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 1, y: 0.671875}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 0.690637}
+  m_Size: {x: 1, y: 0.69949317}
   m_EdgeRadius: 0
 --- !u!50 &9117704547100309289
 Rigidbody2D:
@@ -323,6 +323,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CharacterStamina
   currentStamina: 100
   regenSpeed: 100
+  barImage: {fileID: 0}
 --- !u!114 &4951357101223473742
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -415,7 +416,7 @@ Transform:
   m_GameObject: {fileID: 5022661702075769919}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.97, z: 0}
+  m_LocalPosition: {x: 0, y: 0.765, z: 0}
   m_LocalScale: {x: 0.98, y: 0.9, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -582,7 +583,7 @@ Transform:
   m_GameObject: {fileID: 6973175542245949835}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.006, y: -0.497, z: 0}
+  m_LocalPosition: {x: 0.006, y: -0.353, z: 0}
   m_LocalScale: {x: 0.7135926, y: 0.15139367, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -635,7 +636,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 3
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
   m_Color: {r: 0.09798232, g: 0.077040076, b: 0.112433076, a: 1}

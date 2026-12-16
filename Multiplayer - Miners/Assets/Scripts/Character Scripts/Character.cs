@@ -15,7 +15,11 @@ public class Character : NetworkBehaviour
     private CharacterGoldContainer _gold;
     private CharacterRespawn _respawn;
 
-    public bool participates = true;
+    private NetworkVariable<bool> _participates = 
+        new NetworkVariable<bool>(true,
+            NetworkVariableReadPermission.Everyone,
+            NetworkVariableWritePermission.Server);
+    public bool participates => _participates.Value;
 
     [SerializeField] private TMP_Text usernameTxt;
 
@@ -23,6 +27,7 @@ public class Character : NetworkBehaviour
         new NetworkVariable<FixedString64Bytes>("Player", 
             NetworkVariableReadPermission.Everyone, 
             NetworkVariableWritePermission.Server);
+    public string Username => playerUsername.Value.ToString();
     
     void Awake()
     {
@@ -75,6 +80,7 @@ public class Character : NetworkBehaviour
             SubmitInputRpc(_control.moveInput, _control.attackInput);
 
         if (!IsServer) return;
+        if (!participates) return;
 
         //When Dead and killer is set up, release gold
         if (_health.IsDead() && _health.killer != null)
@@ -132,5 +138,11 @@ public class Character : NetworkBehaviour
     {
         if (usernameTxt != null) 
             usernameTxt.text = current.ToString();
+    }
+
+    public void SetParticipates(bool value)
+    {
+        if (IsServer)
+            _participates.Value = value;
     }
 }

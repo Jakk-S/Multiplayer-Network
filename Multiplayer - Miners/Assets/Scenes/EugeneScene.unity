@@ -5144,17 +5144,6 @@ CompositeCollider2D:
   m_OffsetDistance: 0.00005
   m_UseDelaunayMesh: 0
   m_CompositeGameObject: {fileID: 867145762}
---- !u!114 &956004809 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6542027887255399777, guid: c18027aaf6eb9590cac7c2bb8f1c7b63, type: 3}
-  m_PrefabInstance: {fileID: 8804797112092620512}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d6bef217ebb8418ea9c3064cd9e40a9a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Character_Scripts.CharacterRoundParticipant
 --- !u!1 &1757867728
 GameObject:
   m_ObjectHideFlags: 0
@@ -5164,6 +5153,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1757867729}
+  - component: {fileID: 1757867731}
   - component: {fileID: 1757867730}
   m_Layer: 0
   m_Name: RoundManager
@@ -5199,8 +5189,35 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5806f936866b99d9940dfb18550bb58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoundManager
+  ShowTopMostFoldoutHeaderGroup: 1
   settings: {fileID: 11400000, guid: 858263e6fe62c096c8cd94f3f5f50881, type: 2}
-  player: {fileID: 956004809}
+--- !u!114 &1757867731
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1757867728}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 2224863755
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  m_InScenePlaced: 1
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 0
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
 --- !u!1 &1853354180
 GameObject:
   m_ObjectHideFlags: 0

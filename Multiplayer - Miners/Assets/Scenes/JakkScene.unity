@@ -2779,6 +2779,7 @@ MonoBehaviour:
       NetworkPrefabsLists:
       - {fileID: 11400000, guid: 7a8218364408d544d8a3ebc2b6e7d8a3, type: 2}
       - {fileID: 11400000, guid: e57d7c39fae62e645a837d07c0e55163, type: 2}
+      - {fileID: 11400000, guid: 16f955fdb572aba438370be9ed16e000, type: 2}
     TickRate: 30
     ClientConnectionBufferTimeout: 10
     ConnectionApproval: 0

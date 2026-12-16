@@ -87,6 +87,8 @@ public class MeleeAttack : MonoBehaviour
         SetAttackDir(direction);
         SetAttackVisible(true);
 
+        _attackAnimator.Play("Attack_Box_Anim", 0, 0f);
+
         yield return new WaitForSeconds(attackStayTime);
 
         SetAttackVisible(false);

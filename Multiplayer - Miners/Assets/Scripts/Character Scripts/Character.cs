@@ -74,6 +74,9 @@ public class Character : NetworkBehaviour
     {
         if (IsOwner)
             _camera.MoveCamera();
+
+        if (IsServer && participates)
+            _anim.SetBool("IsRunning", _control.moveInput != Vector2.zero);
     }
 
     void FixedUpdate()
@@ -101,6 +104,8 @@ public class Character : NetworkBehaviour
             Vector2 attackDir = _control.attackInput;
 
             _attack.DoAttack(attackDir);
+
+            _anim.SetTrigger("Attack");
 
             PlayAttackVisualRpc(attackDir);
         }

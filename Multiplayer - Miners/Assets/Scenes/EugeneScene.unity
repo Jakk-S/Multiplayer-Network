@@ -119,33 +119,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!114 &5
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 482177090
-  InScenePlacedSourceGlobalObjectIdHash: 0
-  m_InScenePlacedDisabledByDefault: 0
-  DeferredDespawnTick: 0
-  Ownership: 1
-  AlwaysReplicateAsRoot: 0
-  SynchronizeTransform: 1
-  m_InScenePlaced: 1
-  ActiveSceneSynchronization: 0
-  SceneMigrationSynchronization: 0
-  SpawnWithObservers: 1
-  DontDestroyWithOwner: 0
-  AutoObjectParentSync: 1
-  SyncOwnerTransformWhenParented: 1
-  AllowOwnerToParent: 0
 --- !u!1 &347404302
 GameObject:
   m_ObjectHideFlags: 0
@@ -6024,6 +5997,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1333706959}
   m_CullTransparentMesh: 1
+--- !u!60 &1492385299 stripped
+PolygonCollider2D:
+  m_CorrespondingSourceObject: {fileID: 1995054478768664172, guid: c18027aaf6eb9590cac7c2bb8f1c7b63, type: 3}
+  m_PrefabInstance: {fileID: 8804797112092620512}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1729589900
 GameObject:
   m_ObjectHideFlags: 0
@@ -6959,6 +6937,10 @@ PrefabInstance:
       propertyPath: spawnPoint
       value: 
       objectReference: {fileID: 674636640}
+    - target: {fileID: 4385331806851791359, guid: c18027aaf6eb9590cac7c2bb8f1c7b63, type: 3}
+      propertyPath: attackBox
+      value: 
+      objectReference: {fileID: 1492385299}
     - target: {fileID: 4849421557558128087, guid: c18027aaf6eb9590cac7c2bb8f1c7b63, type: 3}
       propertyPath: m_Name
       value: Character
@@ -6970,6 +6952,22 @@ PrefabInstance:
     - target: {fileID: 5483004666300005454, guid: c18027aaf6eb9590cac7c2bb8f1c7b63, type: 3}
       propertyPath: m_Offset.x
       value: -0.0004094392
+      objectReference: {fileID: 0}
+    - target: {fileID: 6154303244582564500, guid: c18027aaf6eb9590cac7c2bb8f1c7b63, type: 3}
+      propertyPath: m_InScenePlaced
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6154303244582564500, guid: c18027aaf6eb9590cac7c2bb8f1c7b63, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 1395648074
+      objectReference: {fileID: 0}
+    - target: {fileID: 6154303244582564500, guid: c18027aaf6eb9590cac7c2bb8f1c7b63, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6154303244582564500, guid: c18027aaf6eb9590cac7c2bb8f1c7b63, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 2844445664
       objectReference: {fileID: 0}
     - target: {fileID: 7309501566156269514, guid: c18027aaf6eb9590cac7c2bb8f1c7b63, type: 3}
       propertyPath: m_LocalPosition.x
@@ -7014,10 +7012,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 4849421557558128087, guid: c18027aaf6eb9590cac7c2bb8f1c7b63, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 5}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c18027aaf6eb9590cac7c2bb8f1c7b63, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
